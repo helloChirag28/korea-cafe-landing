@@ -9,10 +9,10 @@ import * as THREE from 'three'
 
 function CoffeeCup() {
   const cupRef     = useRef<THREE.Group>(null)
-  const steamRef1  = useRef<THREE.Mesh>(null)
-  const steamRef2  = useRef<THREE.Mesh>(null)
-  const steamRef3  = useRef<THREE.Mesh>(null)
-  const liquidRef  = useRef<THREE.Mesh>(null)
+  const steamRef1  = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>>(null)
+  const steamRef2  = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>>(null)
+  const steamRef3  = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>>(null)
+  const liquidRef  = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>>(null)
 
   useFrame((state) => {
     const t = state.clock.getElapsedTime()
@@ -31,8 +31,7 @@ function CoffeeCup() {
       }
     })
     if (liquidRef.current) {
-      ;(liquidRef.current.material as THREE.MeshStandardMaterial).emissiveIntensity =
-        0.5 + Math.sin(t * 2) * 0.2
+      liquidRef.current.material.emissiveIntensity = 0.5 + Math.sin(t * 2) * 0.2
     }
   })
 
